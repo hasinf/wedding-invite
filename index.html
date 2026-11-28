@@ -9,11 +9,19 @@
   document.documentElement.classList.add('js');
   (function(){
     var go=function(){document.documentElement.classList.add('go')};
-    var t=setTimeout(go,2500);
-    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){clearTimeout(t);requestAnimationFrame(go)})}
-    else{clearTimeout(t);addEventListener('load',go)}
+    var done=false, start=function(){ if(done) return; done=true; requestAnimationFrame(function(){requestAnimationFrame(go)}) };
+    setTimeout(start,3500); /* never wait longer than this */
+    var waits=[];
+    if(document.fonts&&document.fonts.ready) waits.push(document.fonts.ready);
+    ['floral-a.webp','floral-b.webp'].forEach(function(src){
+      var im=new Image(); im.src=src;
+      waits.push(im.decode?im.decode().catch(function(){}):new Promise(function(r){im.onload=im.onerror=r}));
+    });
+    Promise.all(waits).then(start,start);
   })();
 </script>
+<link rel="preload" as="image" href="floral-a.webp" type="image/webp" />
+<link rel="preload" as="image" href="floral-b.webp" type="image/webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@72&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500&display=swap" rel="stylesheet" />
@@ -73,7 +81,16 @@
 
   /* ---------- florals ---------- */
   .corner{position:absolute;pointer-events:none;z-index:0}
-  .corner svg{display:block;width:100%;height:auto;overflow:visible}
+  /* florals are pre-rendered watercolour images (render box = viewBox -56 -46 296 264,
+     the corner itself is the 200x160 box starting at 0,0) */
+  .corner{aspect-ratio:200/160}
+  .corner .sw{position:absolute;inset:0;transform-origin:0 0}
+  .corner img{
+    position:absolute;display:block;
+    left:-28%;top:-28.75%;width:148%;height:auto;
+    transform-origin:18.92% 17.42%;
+    user-select:none;-webkit-user-drag:none;
+  }
   .tl{top:-6px;left:-10px;width:58%}
   .tr{top:-6px;right:-10px;width:52%;transform:scaleX(-1)}
   .bl{bottom:-6px;left:-10px;width:54%;transform:scaleY(-1)}
@@ -305,8 +322,8 @@
   :root{ --ease:cubic-bezier(.22,.61,.24,1); --ease-soft:cubic-bezier(.45,.05,.25,1); }
 
   @keyframes bloom{
-    from{opacity:0;transform:scale(.86) rotate(-3deg);filter:blur(5px)}
-    to{opacity:1;transform:none;filter:blur(0)}
+    from{opacity:0;transform:scale(.88) rotate(-3deg)}
+    to{opacity:1;transform:none}
   }
   @keyframes rise{
     from{opacity:0;transform:translateY(14px)}
@@ -314,9 +331,8 @@
   }
   @keyframes fade{from{opacity:0}to{opacity:1}}
   @keyframes inkWipe{
-    from{-webkit-mask-position:100% 0;mask-position:100% 0;filter:blur(2px)}
-    60%{filter:blur(0)}
-    to{-webkit-mask-position:0 0;mask-position:0 0;filter:blur(0)}
+    from{-webkit-mask-position:100% 0;mask-position:100% 0}
+    to{-webkit-mask-position:0 0;mask-position:0 0}
   }
   @keyframes drawRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -332,13 +348,13 @@
   }
 
   /* everything waits (hidden) until fonts are ready, then plays */
-  .js .hero .corner svg,
+  .js .hero .corner img,
   .js .hero > :not(.corner):not(.names):not(.petals),
   .js .names .n, .js .names .amp, .js .names .rule, .js .names::before,
   .js .flourish path, .js .flourish circle{
     animation-play-state:paused;
   }
-  .go .hero .corner svg,
+  .go .hero .corner img,
   .go .hero > :not(.corner):not(.names):not(.petals),
   .go .names .n, .go .names .amp, .go .names .rule, .go .names::before,
   .go .flourish path, .go .flourish circle{
@@ -346,15 +362,15 @@
   }
 
   /* florals bloom out of their corners, then breathe */
-  .hero .corner svg{transform-origin:0 0;animation:bloom 2.2s var(--ease) both}
-  .hero .tl svg{animation-delay:.05s}
-  .hero .tr svg{animation-delay:.25s}
-  .hero .bl svg{animation-delay:.45s}
-  .hero .br svg{animation-delay:.6s}
-  .corner svg use{transform-origin:0 0;animation:sway 9s var(--ease-soft) infinite}
-  .tr svg use{--sway:-1.2deg;animation-duration:11s;animation-delay:-3s}
-  .bl svg use{--sway:1.1deg;animation-duration:10s;animation-delay:-6s}
-  .br svg use{--sway:-1.5deg;animation-duration:12s;animation-delay:-2s}
+  .hero .corner img{animation:bloom 2.2s var(--ease) both;will-change:transform,opacity}
+  .hero .tl img{animation-delay:.05s}
+  .hero .tr img{animation-delay:.25s}
+  .hero .bl img{animation-delay:.45s}
+  .hero .br img{animation-delay:.6s}
+  .corner .sw{animation:sway 9s var(--ease-soft) infinite;will-change:transform}
+  .tr .sw{--sway:-1.2deg;animation-duration:11s;animation-delay:-3s}
+  .bl .sw{--sway:1.1deg;animation-duration:10s;animation-delay:-6s}
+  .br .sw{--sway:-1.5deg;animation-duration:12s;animation-delay:-2s}
 
   /* text drifts up in reading order */
   .hero .eyebrow     {animation:rise 1.2s var(--ease) .7s both}
@@ -394,9 +410,9 @@
   /* page 2: reveal gently as it scrolls into view */
   .js .details .rv{opacity:0;transform:translateY(16px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--rd,0s)}
   .js .details .rv.in{opacity:1;transform:none}
-  .js .details .corner svg{opacity:0;transform-origin:0 0}
-  .details.in .corner svg{animation:bloom 2.2s var(--ease) .5s both}
-  .details.in .corner.br svg{animation-delay:.7s}
+  .js .details .corner img{opacity:0}
+  .details.in .corner img{animation:bloom 2.2s var(--ease) .5s both}
+  .details.in .corner.br img{animation-delay:.7s}
 
   .btn{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
   .btn:active{transform:scale(.97)}
@@ -404,7 +420,7 @@
 
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation:none !important;transition:none !important}
-    .js .details .rv,.js .details .corner svg{opacity:1;transform:none}
+    .js .details .rv,.js .details .corner img{opacity:1;transform:none}
     .petals{display:none}
   }
 </style>
@@ -579,8 +595,8 @@
 
   <!-- ================= HERO ================= -->
   <section class="hero">
-    <div class="corner tl"><svg viewBox="0 0 200 160"><use href="#cornerA"/></svg></div>
-    <div class="corner tr"><svg viewBox="0 0 200 160"><use href="#cornerB"/></svg></div>
+    <div class="corner tl"><div class="sw"><img src="floral-a.webp" alt="" decoding="async" /></div></div>
+    <div class="corner tr"><div class="sw"><img src="floral-b.webp" alt="" decoding="async" /></div></div>
 
     <div class="petals" aria-hidden="true">
       <i style="--x:14%;--d:3s;--t:19s;--s:.9;--dx:60px;--r:220deg;--o:.55"></i>
@@ -620,8 +636,8 @@
       <div class="city">Dhaka</div>
     </div>
 
-    <div class="corner bl"><svg viewBox="0 0 200 160"><use href="#cornerB"/></svg></div>
-    <div class="corner br"><svg viewBox="0 0 200 160"><use href="#cornerA"/></svg></div>
+    <div class="corner bl"><div class="sw"><img src="floral-b.webp" alt="" decoding="async" /></div></div>
+    <div class="corner br"><div class="sw"><img src="floral-a.webp" alt="" decoding="async" /></div></div>
   </section>
 
   <!-- ================= DETAILS ================= -->
@@ -659,8 +675,8 @@
       <div class="monogram">M<span>&amp;</span>H</div>
     </div>
 
-    <div class="corner bl" style="width:46%"><svg viewBox="0 0 200 160"><use href="#cornerA"/></svg></div>
-    <div class="corner br" style="width:43%"><svg viewBox="0 0 200 160"><use href="#cornerB"/></svg></div>
+    <div class="corner bl" style="width:46%"><div class="sw"><img src="floral-a.webp" alt="" decoding="async" /></div></div>
+    <div class="corner br" style="width:43%"><div class="sw"><img src="floral-b.webp" alt="" decoding="async" /></div></div>
   </section>
 
 </main>
