@@ -463,7 +463,7 @@
   /* wax seal on the flap's tip */
   .seal{
     position:absolute;left:50%;top:100%;z-index:2;
-    width:clamp(88px,27vw,108px);aspect-ratio:1;
+    width:50%;aspect-ratio:1;
     transform:translate(-50%,-58%);
     border:0;padding:0;background:none;cursor:pointer;border-radius:50%;
     -webkit-tap-highlight-color:transparent;
@@ -730,8 +730,8 @@
         </defs>
         <path d="M0 0 L50 51 L50 100 L0 100 Z" fill="url(#pkL)"/>
         <path d="M100 0 L50 51 L50 100 L100 100 Z" fill="url(#pkR)"/>
-        <path d="M0 100 L46.5 63.5 Q50 60.5 53.5 63.5 L100 100 Z" fill="url(#pkB)"/>
-        <path d="M0 100 L46.5 63.5 Q50 60.5 53.5 63.5 L100 100" fill="none" stroke="#dcc3ad" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".8"/>
+        <path d="M0 100 L46.5 53.5 Q50 50.5 53.5 53.5 L100 100 Z" fill="url(#pkB)"/>
+        <path d="M0 100 L46.5 53.5 Q50 50.5 53.5 53.5 L100 100" fill="none" stroke="#dcc3ad" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".8"/>
       </svg>
     </div>
     <div class="flap" id="flap">
@@ -770,8 +770,8 @@
                 <circle r="38.5" fill="none" stroke="#8a4050" stroke-width="1.6" opacity=".55"/>
                 <circle r="40.1" fill="none" stroke="#f2c3c4" stroke-width=".9" opacity=".5"/>
                 <circle r="34" fill="none" stroke="#8a4050" stroke-width=".6" opacity=".35" stroke-dasharray="1.2 2.2"/>
-                <text x="-1.5" y="8.5" text-anchor="middle" font-family="Great Vibes, cursive" font-size="23.5" fill="#f8d6d6" opacity=".75" transform="translate(.5 1)">M<tspan font-family="Cormorant Garamond, serif" font-style="italic" font-size="14" dy="-3" dx="1">&amp;</tspan><tspan dy="3" dx="1">H</tspan></text>
-                <text x="-1.5" y="8.5" text-anchor="middle" font-family="Great Vibes, cursive" font-size="23.5" fill="#7f3a4a">M<tspan font-family="Cormorant Garamond, serif" font-style="italic" font-size="14" dy="-3" dx="1">&amp;</tspan><tspan dy="3" dx="1">H</tspan></text>
+                <text x="0" y="9" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="300" font-size="27" letter-spacing="-.5" fill="#f8d6d6" opacity=".7" transform="translate(.45 .9)">M<tspan font-size="19" dx="3" dy="-.8" fill="#f8d6d6">&amp;</tspan><tspan dx="3" dy=".8">H</tspan></text>
+                <text x="0" y="9" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="300" font-size="27" letter-spacing="-.5" fill="#7a3646">M<tspan font-size="19" dx="3" dy="-.8" fill="#a0505f">&amp;</tspan><tspan dx="3" dy=".8">H</tspan></text>
                 <path d="M49.3 0.0 L49.7 3.3 L48.2 6.3 L46.1 9.2 L44.9 12.0 L44.8 15.2 L44.4 18.4 L42.5 20.9 L39.7 22.9 L37.6 25.1 L36.4 27.9 L35.5 31.2 L34.1 34.1 L32.3 36.8 L30.5 39.7 L28.4 42.6 L25.6 44.4 L21.9 44.4 L18.0 43.4 L14.6 42.9 L11.7 43.8 L9.0 45.2 L6.0 45.9 L3.0 45.7 L0.0 45.7 L-3.0 46.3 L-6.1 46.6 L-9.2 46.2 L-12.2 45.4 L-15.4 45.2 L-18.9 45.6 L-22.3 45.2 L-24.7 42.8 L-26.1 39.0 L-27.2 35.5 L-29.1 33.2 L-31.7 31.7 L-34.2 30.0 L-36.4 27.9 L-38.8 25.9 L-41.7 24.1 L-44.3 21.9 L-45.9 19.0 L-46.6 15.8 L-47.6 12.8 L-49.2 9.8 L-50.3 6.6 L-49.6 3.3 L-47.3 0.0 L-44.9 -2.9 L-43.9 -5.8 L-43.9 -8.7 L-43.9 -11.8 L-43.6 -14.8 L-43.6 -18.1 L-44.0 -21.7 L-43.6 -25.2 L-41.5 -27.7 L-38.0 -29.2 L-34.7 -30.5 L-32.5 -32.5 L-30.8 -35.1 L-28.7 -37.3 L-25.7 -38.5 L-22.7 -39.3 L-20.0 -40.6 L-17.6 -42.4 L-14.9 -43.9 L-12.1 -45.0 L-9.2 -46.4 L-6.4 -48.5 L-3.3 -50.4 L-0.0 -50.5 L3.2 -48.6 L6.1 -46.4 L9.0 -45.5 L12.2 -45.6 L15.4 -45.4 L18.3 -44.1 L20.8 -42.3 L23.6 -40.9 L26.6 -39.8 L29.3 -38.1 L31.3 -35.7 L33.3 -33.3 L36.0 -31.6 L39.2 -30.0 L41.3 -27.6 L41.6 -24.0 L40.9 -20.2 L40.8 -16.9 L41.9 -14.2 L43.4 -11.6 L44.7 -8.9 L46.0 -6.1 L47.7 -3.1Z" fill="url(#sheen)"/>
               </svg>
         </button>
@@ -851,7 +851,6 @@
     </svg>
 
     <h2>Join us</h2>
-    <p class="lede">With joyful hearts and the blessings of our families, we would love for you to celebrate this new beginning with us.</p>
 
     <div class="info">
       <div class="row">
